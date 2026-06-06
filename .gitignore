@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+.tsbuild/
+
+# IDE
+.vscode/
+!.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# mise-en-place local overrides
+mise.local.toml
+
+# pnpm store
+.pnpm-store/
+
+# Logs
+*.log

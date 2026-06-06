@@ -1,0 +1,39 @@
+[tools]
+node = "24"
+
+[hooks]
+postinstall = "corepack enable"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.install]
+description = "Install dependencies with pnpm"
+run = "pnpm install"
+sources = ["package.json", "pnpm-lock.yaml", "mise.toml"]
+outputs = ["node_modules/.pnpm/lock.yaml"]
+
+[tasks.dev]
+description = "Start development server"
+run = "pnpm dev"
+depends = ["install"]
+
+[tasks.build]
+description = "Type-check and build for production"
+run = "pnpm build"
+depends = ["install"]
+
+[tasks.lint]
+description = "Run Biome linter"
+run = "pnpm lint"
+depends = ["install"]
+
+[tasks.format]
+description = "Auto-fix lint and formatting"
+run = "pnpm format"
+depends = ["install"]
+
+[tasks.generate]
+description = "Generate API client from OpenAPI spec"
+run = "pnpm generate"
+depends = ["install"]
