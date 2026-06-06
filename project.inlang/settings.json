@@ -1,0 +1,8 @@
+{
+  "sourceLanguageTag": "en",
+  "languageTags": ["en", "pt-BR"],
+  "modules": ["./node_modules/@inlang/plugin-icu1/dist/index.js"],
+  "plugin.inlang.icu-messageformat-1": {
+    "pathPattern": "./messages/{locale}.json"
+  }
+}
