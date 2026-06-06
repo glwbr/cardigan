@@ -70,107 +70,19 @@ These guidelines assume the following stack:
 
 ## 3. Repository Structure
 
+Six top-level layers under `src/`, each with a single responsibility (detailed in §4):
+
 ```text
 src/
-  app/
-    bootstrap/
-      bootstrap-app.tsx
-    providers/
-      app-query-provider.tsx
-      app-router-provider.tsx
-    router/
-      index.ts
-    styles/
-      globals.css
-
-  routes/
-    __root.tsx
-    index.tsx
-    pets/
-      index.tsx
-      $petId.tsx
-
-  shared/
-    api/
-      http-client.ts
-    config/
-      env.ts
-    enums/
-      app-theme.enum.ts
-    forms/
-      create-app-form.tsx
-    lib/
-      cn.ts
-      get-field-errors.ts
-    schemas/
-      common/
-        id-param.schema.ts
-    ui/
-      button/
-        button.tsx
-        button.variants.ts
-      error-fallback/
-        error-fallback.tsx
-      form/
-        form-field.tsx
-        form-label.tsx
-        form-message.tsx
-        text-field.tsx
-        select-field.tsx
-      input/
-        input.tsx
-      not-found/
-        not-found.tsx
-      page-shell/
-        page-shell.tsx
-      select/
-        select.tsx
-      spinner/
-        spinner.tsx
-      toast/
-        toast.tsx
-
-  features/
-    pets/
-      components/
-        pet-card/
-          pet-card.tsx
-        pet-form/
-          pet-form.constants.ts
-          pet-form.schema.ts
-          pet-form.tsx
-      hooks/
-        use-create-pet.ts
-        use-pet-details.ts
-        use-pet-form.ts
-        use-pets-list.ts
-      model/
-        pet-status.enum.ts
-        pet.schema.ts
-        pet.mapper.ts
-      screens/
-        pet-details-screen.tsx
-        pet-details-screen.params.ts
-        pet-details-screen.search.ts
-        pets-list-screen.tsx
-
-  generated/
-    orval/
-      pets/
-        pets.ts
-        pets.zod.ts
-      model/
-
-  mocks/
-    browser.ts
-    handlers/
-      index.ts
-      pets.handlers.ts
-    data/
-      pets.data.ts
-
-main.tsx
+  app/         App wiring only — providers, router setup, global styles, bootstrap.
+  routes/      File-based route registration, param/search validation, loaders.
+  shared/      Generic UI primitives, forms, schemas, utils, API client, config. Must NOT import features/.
+  features/    Feature modules: model/ (domain) · hooks/ (orchestration) · components/ (presentational) · screens/ (composition).
+  generated/   Orval client + route tree (committed) and Paraglide i18n (git-ignored). Never edit by hand.
+  mocks/       MSW worker, handlers/, and data/ for development.
 ```
+
+`features/pets/` is the reference feature — mirror its layout when adding a new one. The per-file tree is intentionally omitted here so it can't go stale; read the code for the current shape.
 
 ## 4. Layer Responsibilities
 
@@ -906,7 +818,7 @@ Rules that apply to every change, not just new features. These are the "how to d
 - **Unwrapped API responses.** `src/shared/api/http-client.ts` returns the parsed body as `T` (no `{ data, status, headers }` wrapper). `orval.config.ts` keeps `fetch.includeHttpResponseReturnType: false` so generated functions are typed `Promise<Schema>` directly.
 - **Domain boundary validation.** Feature query hooks parse transport DTOs into domain types via `to<Entity>` / `to<Entity>List` mappers in `features/<feature>/model/`. Domain schemas in `features/<feature>/model/*.schema.ts` are the source of truth; the mapper Zod-parses DTOs so schema drift surfaces at runtime as `isError` in React Query. Pure passthrough re-exports of generated hooks are discouraged.
 - **No parked dead code.** Unused mappers, hooks, components, or messages are deleted, not left around "just in case".
-- **Single AI conventions source.** `AGENTS.md` is the one source of truth for AI coding assistants. `CLAUDE.md` imports it via `@AGENTS.md` so Claude Code loads the same rules; other agents read `AGENTS.md` directly. No per-tool rule duplication.
+- **Single AI conventions source.** `AGENTS.md` is the one source of truth for AI coding assistants. `CLAUDE.md` imports it via `@AGENTS.md` so Claude Code loads the same rules; other agents read `AGENTS.md` directly. Topic-scoped references in `docs/conventions/` link back to it. No per-tool rule duplication.
 - **Token-only UI.** Components reference semantic design tokens (`bg-background`, `text-foreground`, `border-border`, `bg-primary`, `text-muted-foreground`, `shadow-card`, ...) — never raw Tailwind palette classes (`neutral-*`, `red-500`, ...) or hex values. Tokens live in `src/app/styles/globals.css` under `@theme`.
 - **Primitive authoring pattern.** `shared/ui/` primitives use CVA + Radix + `cn`. Variants go in `<name>.variants.ts`; components stay small and forward `className`. Feature components compose primitives and stay presentational (no network access).
 - **Dark mode is first-class.** Toggled via `data-theme="dark"` on `<html>`. The inline script in `index.html` sets the initial value before hydration to avoid FOUC. Every new surface is verified in both themes.

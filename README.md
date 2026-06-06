@@ -61,5 +61,6 @@ Conventions for AI coding assistants live in one place and are shared across too
 - `AGENTS.md` — single source of truth for agent conventions (read by Codex and other agents)
 - `CLAUDE.md` — imports `AGENTS.md` via `@AGENTS.md` so Claude Code loads the same rules
 - `docs/GUIDELINES.md` — long-form rationale behind the conventions
+- `docs/conventions/` — focused, topic-scoped references (architecture, routing, naming, components, forms, generated code) that link back to `AGENTS.md`
 
 There is no per-tool duplication: update `AGENTS.md` and every assistant picks it up.
