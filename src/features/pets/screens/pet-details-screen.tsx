@@ -24,8 +24,6 @@ export const PetDetailsScreen = () => {
 
   const { data: pet, isPending, isError } = usePetDetails(petId);
 
-  const form = usePetForm();
-
   const navigate = useNavigate();
 
   // TODO: why do we need to repeat the PageShell here? Couldnt we use a layout component?
@@ -98,14 +96,7 @@ export const PetDetailsScreen = () => {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>{m.pets_edit_pet()}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <PetForm form={form} />
-              </CardContent>
-            </Card>
+            <EditPetCard pet={pet} />
           </div>
         </TabsContent>
 
@@ -116,6 +107,23 @@ export const PetDetailsScreen = () => {
         </TabsContent>
       </Tabs>
     </PageShell>
+  );
+};
+
+type TEditPetCardProps = { pet: TPet };
+
+const EditPetCard = ({ pet }: TEditPetCardProps) => {
+  const form = usePetForm(pet);
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{m.pets_edit_pet()}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <PetForm form={form} />
+      </CardContent>
+    </Card>
   );
 };
 

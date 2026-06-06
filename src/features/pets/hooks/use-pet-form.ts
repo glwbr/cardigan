@@ -1,16 +1,17 @@
 import { useAppForm } from "@/shared/forms/create-app-form";
 
-import { petFormDefaultValues, petFormValidators } from "../components/pet-form/pet-form.constants";
+import { petFormValidators } from "../components/pet-form/pet-form.constants";
+import type { TPet } from "../model/pet.schema";
+import { useUpdatePet } from "./use-update-pet";
 
-// we should probably receive the default values as a prop to the hook
-export const usePetForm = () => {
+export const usePetForm = (pet: TPet) => {
+  const updatePet = useUpdatePet(pet.id);
+
   return useAppForm({
-    defaultValues: petFormDefaultValues,
+    defaultValues: { name: pet.name, status: pet.status },
     validators: petFormValidators,
     onSubmit: async ({ value }) => {
-      // Replace with actual mutation when backend is available
-      // biome-ignore lint/suspicious/noConsole: demo-only logging
-      console.log("Form submitted:", value);
+      await updatePet.mutateAsync({ petId: pet.id, data: value });
     },
   });
 };
