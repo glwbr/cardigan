@@ -56,10 +56,10 @@ See [docs/GUIDELINES.md](./docs/GUIDELINES.md) for full architecture rules, nami
 
 ## AI Agent Support
 
-This repo includes rule files for AI coding assistants:
+Conventions for AI coding assistants live in one place and are shared across tools:
 
-- `.cursor/rules/` — Cursor IDE rules (scoped by file path)
-- `.claude/rules/` — Claude Code conventions
-- `AGENTS.md` — Generic agent conventions (root, required by convention)
+- `AGENTS.md` — single source of truth for agent conventions (read by Codex and other agents)
+- `CLAUDE.md` — imports `AGENTS.md` via `@AGENTS.md` so Claude Code loads the same rules
+- `docs/GUIDELINES.md` — long-form rationale behind the conventions
 
-These files encode the same guidelines that human contributors follow, ensuring consistent code generation across all contributors.
+There is no per-tool duplication: update `AGENTS.md` and every assistant picks it up.
