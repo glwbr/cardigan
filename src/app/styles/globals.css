@@ -28,6 +28,9 @@
   --color-input: oklch(0.92 0.01 95);
   --color-ring: oklch(0.72 0.18 45);
 
+  /* Scrim behind modal/sheet surfaces (dark in both themes) */
+  --color-overlay: oklch(0 0 0 / 0.5);
+
   /* Brand ------------------------------------------------------------------ */
   /* Warm pet-orange */
   --color-primary: oklch(0.72 0.18 45);

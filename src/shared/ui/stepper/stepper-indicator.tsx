@@ -45,9 +45,7 @@ export const StepperIndicator = ({ className, onStepClick }: TStepperIndicatorPr
             >
               {status === "past" ? "✓" : index + 1}
             </button>
-            <span className={cn("text-sm", isActive ? "font-medium text-foreground" : "text-muted-foreground")}>
-              {step.label}
-            </span>
+            {isActive && <span className="text-sm font-medium text-foreground">{step.label}</span>}
             {index < state.steps.length - 1 && <span aria-hidden="true" className="h-px w-6 bg-border sm:w-10" />}
           </li>
         );

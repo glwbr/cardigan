@@ -28,7 +28,7 @@ export const CreatePetScreen = ({ open, onOpenChange }: TCreatePetScreenProps) =
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent aria-describedby="create-pet-desc" side={{ base: "bottom", md: "right" }}>
+      <SheetContent aria-describedby="create-pet-desc" side="right">
         <SheetHeader>
           <SheetTitle>{m.pets_create_pet()}</SheetTitle>
           <SheetDescription id="create-pet-desc">{m.pets_create_pet_description()}</SheetDescription>

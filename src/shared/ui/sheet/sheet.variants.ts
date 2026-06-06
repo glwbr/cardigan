@@ -5,10 +5,10 @@ type TBreakpoint = "base" | "sm" | "md" | "lg";
 export type TResponsiveSide = TSheetSide | Partial<Record<TBreakpoint, TSheetSide>>;
 
 export const sheetOverlayClasses =
-  "fixed inset-0 z-40 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out";
+  "fixed inset-0 z-40 bg-overlay data-[state=open]:animate-in data-[state=closed]:animate-out";
 
 export const sheetContentBaseClasses = [
-  "fixed z-50 flex flex-col bg-white shadow-xl focus:outline-none",
+  "fixed z-50 flex flex-col bg-background text-foreground shadow-card focus:outline-none",
   "transition-transform duration-200 ease-out",
 ].join(" ");
 
