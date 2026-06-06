@@ -83,3 +83,38 @@ export const showPetByIdResponse = zod.object({
   "ownerEmail": zod.email()
 })
 
+/**
+ * @summary Update a pet
+ */
+export const updatePetParams = zod.object({
+  "petId": zod.uuid()
+})
+
+export const updatePetBodyNameMax = 120;
+
+
+
+export const updatePetBody = zod.object({
+  "name": zod.string().min(1).max(updatePetBodyNameMax),
+  "status": zod.enum(['active', 'pending', 'archived'])
+})
+
+export const updatePetResponseNameMax = 120;
+
+export const updatePetResponseWeightKgMin = 0;
+
+export const updatePetResponseOwnerNameMax = 120;
+
+
+
+export const updatePetResponse = zod.object({
+  "id": zod.uuid(),
+  "name": zod.string().min(1).max(updatePetResponseNameMax),
+  "status": zod.enum(['active', 'pending', 'archived']),
+  "species": zod.enum(['dog', 'cat', 'rabbit', 'other']),
+  "birthDate": zod.iso.date(),
+  "weightKg": zod.number().min(updatePetResponseWeightKgMin).optional(),
+  "ownerName": zod.string().min(1).max(updatePetResponseOwnerNameMax),
+  "ownerEmail": zod.email()
+})
+

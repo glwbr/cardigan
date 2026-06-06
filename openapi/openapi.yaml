@@ -69,6 +69,33 @@ paths:
                 $ref: "#/components/schemas/Pet"
         "404":
           description: Pet not found
+    put:
+      operationId: updatePet
+      summary: Update a pet
+      tags:
+        - pets
+      parameters:
+        - name: petId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePetBody"
+      responses:
+        "200":
+          description: Pet updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+        "404":
+          description: Pet not found
 
 components:
   schemas:
@@ -115,6 +142,19 @@ components:
         ownerEmail:
           type: string
           format: email
+
+    UpdatePetBody:
+      type: object
+      required:
+        - name
+        - status
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        status:
+          $ref: "#/components/schemas/PetStatus"
 
     PetList:
       type: object

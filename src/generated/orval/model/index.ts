@@ -12,3 +12,4 @@ export * from './pet';
 export * from './petList';
 export * from './petSpecies';
 export * from './petStatus';
+export * from './updatePetBody';

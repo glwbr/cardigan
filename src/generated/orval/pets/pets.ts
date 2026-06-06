@@ -33,7 +33,8 @@ import type {
   CreatePetBody,
   ListPetsParams,
   Pet,
-  PetList
+  PetList,
+  UpdatePetBody
 } from '.././model';
 
 import { httpClient } from '../../../shared/api/http-client';
@@ -467,3 +468,76 @@ export function useShowPetById<TData = Awaited<ReturnType<typeof showPetById>>, 
 
 
 
+/**
+ * @summary Update a pet
+ */
+export const getUpdatePetUrl = (petId: string,) => {
+
+
+  
+
+  return `/pets/${petId}`
+}
+
+export const updatePet = async (petId: string,
+    updatePetBody: UpdatePetBody, options?: RequestInit): Promise<Pet> => {
+  
+  return httpClient<Pet>(getUpdatePetUrl(petId),
+  {      
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      updatePetBody,)
+  }
+);}
+
+
+
+
+export const getUpdatePetMutationOptions = <TError = void,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePet>>, TError,{petId: string;data: UpdatePetBody}, TContext>, request?: SecondParameter<typeof httpClient>}
+): UseMutationOptions<Awaited<ReturnType<typeof updatePet>>, TError,{petId: string;data: UpdatePetBody}, TContext> => {
+
+const mutationKey = ['updatePet'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updatePet>>, {petId: string;data: UpdatePetBody}> = (props) => {
+          const {petId,data} = props ?? {};
+
+          return  updatePet(petId,data,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdatePetMutationResult = NonNullable<Awaited<ReturnType<typeof updatePet>>>
+    export type UpdatePetMutationBody = UpdatePetBody
+    export type UpdatePetMutationError = void
+
+    /**
+ * @summary Update a pet
+ */
+export const useUpdatePet = <TError = void,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePet>>, TError,{petId: string;data: UpdatePetBody}, TContext>, request?: SecondParameter<typeof httpClient>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updatePet>>,
+        TError,
+        {petId: string;data: UpdatePetBody},
+        TContext
+      > => {
+
+      const mutationOptions = getUpdatePetMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
